@@ -41,6 +41,8 @@ export default function TerritoriesPage() {
   const { territories, users, updateTerritory, addTerritory } = useData()
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingTerritory, setEditingTerritory] = useState(null)
+
+  const safeUsers = users ?? []
   const [formData, setFormData] = useState({
     name: "",
     zipCodes: "",
@@ -49,7 +51,7 @@ export default function TerritoriesPage() {
   })
   const [error, setError] = useState("")
 
-  const agents = users.filter((u) => u.role === "agent")
+  const agents = safeUsers.filter((u) => u.role === "agent")
 
   const handleOpenModal = (territory = null) => {
     if (territory) {
@@ -116,7 +118,7 @@ export default function TerritoriesPage() {
   }
 
   const getAgentName = (agentId) => {
-    const agent = users.find((u) => u.id === agentId)
+    const agent = safeUsers.find((u) => u.id === agentId)
     return agent ? agent.name : "Unassigned"
   }
 

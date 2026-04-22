@@ -54,7 +54,7 @@ export default function TeamPage() {
     parentAgentId: "",
   })
 
-  const agents = users.filter((u) => u.role === "agent")
+  const agents = (users ?? []).filter((u) => u.role === "agent")
 
   const handleInvite = () => {
     if (!formData.name.trim() || !formData.email.trim()) return

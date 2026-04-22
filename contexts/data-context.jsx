@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useState, useCallback } from "react"
 import {
+  users as initialUsers,
+  territories as initialTerritories,
   leads as initialLeads,
   tasks as initialTasks,
   messages as initialMessages,
@@ -18,6 +20,8 @@ import {
 const DataContext = createContext(undefined)
 
 export function DataProvider({ children }) {
+  const [users, setUsers] = useState(initialUsers)
+  const [territories, setTerritories] = useState(initialTerritories)
   const [leads, setLeads] = useState(initialLeads)
   const [tasks, setTasks] = useState(initialTasks)
   const [messages, setMessages] = useState(initialMessages)
@@ -108,6 +112,47 @@ export function DataProvider({ children }) {
 
   const deleteTask = useCallback((taskId) => {
     setTasks((prev) => prev.filter((task) => task.id !== taskId))
+  }, [])
+
+  const addUser = useCallback((user) => {
+    const newUser = {
+      ...user,
+      id: `user-${Date.now()}`,
+      createdAt: new Date().toISOString(),
+    }
+    setUsers((prev) => [...prev, newUser])
+    return newUser
+  }, [])
+
+  const updateUser = useCallback((userId, updates) => {
+    setUsers((prev) =>
+      prev.map((user) => (user.id === userId ? { ...user, ...updates } : user))
+    )
+  }, [])
+
+  const deleteUser = useCallback((userId) => {
+    setUsers((prev) => prev.filter((user) => user.id !== userId))
+  }, [])
+
+  const addTerritory = useCallback((territory) => {
+    const newTerritory = {
+      ...territory,
+      id: `territory-${Date.now()}`,
+    }
+    setTerritories((prev) => [...prev, newTerritory])
+    return newTerritory
+  }, [])
+
+  const updateTerritory = useCallback((territoryId, updates) => {
+    setTerritories((prev) =>
+      prev.map((territory) =>
+        territory.id === territoryId ? { ...territory, ...updates } : territory
+      )
+    )
+  }, [])
+
+  const deleteTerritory = useCallback((territoryId) => {
+    setTerritories((prev) => prev.filter((territory) => territory.id !== territoryId))
   }, [])
 
   // Message operations
@@ -212,6 +257,8 @@ export function DataProvider({ children }) {
     <DataContext.Provider
       value={{
         // Data
+        users,
+        territories,
         leads,
         tasks,
         messages,
@@ -235,6 +282,14 @@ export function DataProvider({ children }) {
         updateTask,
         deleteTask,
         getTasksByLead,
+        // User operations
+        addUser,
+        updateUser,
+        deleteUser,
+        // Territory operations
+        addTerritory,
+        updateTerritory,
+        deleteTerritory,
         // Message operations
         addMessage,
         getMessagesByLead,

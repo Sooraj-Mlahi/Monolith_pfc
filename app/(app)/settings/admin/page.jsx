@@ -35,7 +35,6 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 export default function AdminSettingsPage() {
   const { user, hasPermission } = useAuth()
-  const { state } = useData()
   const [activeTab, setActiveTab] = useState("team")
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false)
   const [inviteEmail, setInviteEmail] = useState("")

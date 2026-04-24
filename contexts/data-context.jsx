@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useState, useCallback } from "react"
+import { createContext, useContext, useState, useCallback, useEffect } from "react"
 import {
   users as initialUsers,
   territories as initialTerritories,
@@ -31,6 +31,27 @@ export function DataProvider({ children }) {
   const [meetings, setMeetings] = useState(initialMeetings)
   const [batchSources, setBatchSources] = useState(initialBatchSources)
   const [activityLog, setActivityLog] = useState(initialActivityLog)
+  const [loading, setLoading] = useState(true)
+
+  // Fetch leads from API
+  const fetchLeads = useCallback(async () => {
+    try {
+      setLoading(true)
+      const response = await fetch("/api/leads")
+      if (response.ok) {
+        const data = await response.json()
+        setLeads(data)
+      }
+    } catch (error) {
+      console.error("Failed to fetch leads:", error)
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchLeads()
+  }, [fetchLeads])
 
   // Lead operations
   const addLead = useCallback((lead) => {
@@ -270,6 +291,8 @@ export function DataProvider({ children }) {
         activityLog,
         pipelineStages,
         analyticsData,
+        loading,
+        fetchLeads,
         // Lead operations
         addLead,
         updateLead,

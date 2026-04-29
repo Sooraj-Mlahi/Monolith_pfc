@@ -10,6 +10,13 @@ import {
   ArrowDownRight,
   Download,
   Calendar,
+  ShieldCheck,
+  Activity,
+  BarChart2,
+  Banknote,
+  UserCheck,
+  GitBranch,
+  Clock,
 } from "lucide-react"
 import { useData } from "@/contexts/data-context"
 import { useAuth } from "@/contexts/auth-context"
@@ -90,11 +97,28 @@ function StatCard({ title, value, change, changeType, icon: Icon, description })
   )
 }
 
+const ACTIVITY_ICONS = {
+  lead_created: UserCheck,
+  stage_changed: GitBranch,
+  email_sent: Activity,
+  deal_won: DollarSign,
+  meeting_scheduled: Clock,
+}
+
+const ACTIVITY_COLORS = {
+  lead_created: "text-blue-500 bg-blue-500/10",
+  stage_changed: "text-purple-500 bg-purple-500/10",
+  email_sent: "text-green-500 bg-green-500/10",
+  deal_won: "text-emerald-500 bg-emerald-500/10",
+  meeting_scheduled: "text-orange-500 bg-orange-500/10",
+}
+
 export default function AnalyticsPage() {
-  const { analyticsData, leads, pipelineStages } = useData()
+  const { analyticsData, leads, pipelineStages, activityLog } = useData()
   const { isAdmin } = useAuth()
   const [dateRange, setDateRange] = useState("30d")
   const [activeTab, setActiveTab] = useState("overview")
+  const [auditFilter, setAuditFilter] = useState("all")
 
   const { overview, pipelineValue, leadsOverTime, leadsBySource, teamPerformance } = analyticsData
 
@@ -134,6 +158,28 @@ export default function AnalyticsPage() {
     revenue: Math.floor(source.count * 15000 * Math.random() + 10000),
     conversionRate: Math.floor(Math.random() * 30 + 15),
   }))
+
+  // Revenue metrics derived from won leads
+  const wonLeads = leads.filter((l) => l.stageId === "won")
+  const totalSaleVolume = wonLeads.reduce((sum, l) => sum + (l.value || 0), 0)
+  const avgDealSize = wonLeads.length > 0 ? Math.round(totalSaleVolume / wonLeads.length) : 0
+  const pipelineTotal = leads
+    .filter((l) => !["won", "lost"].includes(l.stageId))
+    .reduce((sum, l) => sum + (l.value || 0), 0)
+
+  const revenueByStage = pipelineStages
+    .filter((s) => !["won", "lost"].includes(s.id))
+    .map((stage) => ({
+      stage: stage.name,
+      value: leads.filter((l) => l.stageId === stage.id).reduce((sum, l) => sum + (l.value || 0), 0),
+      count: leads.filter((l) => l.stageId === stage.id).length,
+    }))
+
+  // Audit log filtering
+  const auditTypes = ["all", ...new Set((activityLog || []).map((a) => a.type))]
+  const filteredAudit = (activityLog || [])
+    .filter((a) => auditFilter === "all" || a.type === auditFilter)
+    .slice(0, 50)
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -205,6 +251,14 @@ export default function AnalyticsPage() {
             <TabsTrigger value="pipeline">Pipeline</TabsTrigger>
             <TabsTrigger value="sources">Lead Sources</TabsTrigger>
             {isAdmin && <TabsTrigger value="team">Team Performance</TabsTrigger>}
+            <TabsTrigger value="revenue">
+              <Banknote className="h-3.5 w-3.5 mr-1.5" />Revenue
+            </TabsTrigger>
+            {isAdmin && (
+              <TabsTrigger value="audit">
+                <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />Audit Trail
+              </TabsTrigger>
+            )}
           </TabsList>
 
           {/* Overview Tab */}
@@ -577,6 +631,171 @@ export default function AnalyticsPage() {
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          )}
+
+          {/* Revenue Metrics Tab */}
+          <TabsContent value="revenue" className="mt-4 space-y-6">
+            {/* KPI Cards */}
+            <div className="grid gap-4 md:grid-cols-3">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Total Sale Volume</CardTitle>
+                  <Banknote className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{formatCurrency(totalSaleVolume)}</div>
+                  <p className="text-xs text-muted-foreground mt-1">{wonLeads.length} closed deals</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Avg. Deal Size</CardTitle>
+                  <BarChart2 className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{formatCurrency(avgDealSize)}</div>
+                  <p className="text-xs text-muted-foreground mt-1">Per closed deal</p>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                  <CardTitle className="text-sm font-medium text-muted-foreground">Open Pipeline Value</CardTitle>
+                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                </CardHeader>
+                <CardContent>
+                  <div className="text-2xl font-bold">{formatCurrency(pipelineTotal)}</div>
+                  <p className="text-xs text-muted-foreground mt-1">Across active stages</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Revenue by Stage chart */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Pipeline Value by Stage</CardTitle>
+                <CardDescription>Total deal value currently in each active stage</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="h-[280px]">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={revenueByStage}>
+                      <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
+                      <XAxis dataKey="stage" tick={{ fontSize: 12 }} />
+                      <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `$${v / 1000}k`} />
+                      <Tooltip
+                        formatter={(value, name) => [formatCurrency(value), "Pipeline Value"]}
+                        contentStyle={{ backgroundColor: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: "8px" }}
+                      />
+                      <Bar dataKey="value" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Won deals table */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Closed Won Deals</CardTitle>
+                <CardDescription>All leads with confirmed sale prices</CardDescription>
+              </CardHeader>
+              <CardContent>
+                {wonLeads.length === 0 ? (
+                  <p className="text-sm text-muted-foreground text-center py-8">No closed deals yet</p>
+                ) : (
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Lead</TableHead>
+                        <TableHead>Company</TableHead>
+                        <TableHead className="text-right">Sale Price</TableHead>
+                        <TableHead>Closed</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {wonLeads.map((lead) => (
+                        <TableRow key={lead.id}>
+                          <TableCell className="font-medium">{lead.firstName} {lead.lastName}</TableCell>
+                          <TableCell className="text-muted-foreground">{lead.company}</TableCell>
+                          <TableCell className="text-right font-semibold text-green-600">
+                            {formatCurrency(lead.value || 0)}
+                          </TableCell>
+                          <TableCell className="text-muted-foreground text-sm">
+                            {new Date(lead.updatedAt).toLocaleDateString()}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Global Audit Trail Tab (Admin only) */}
+          {isAdmin && (
+            <TabsContent value="audit" className="mt-4 space-y-4">
+              <Card>
+                <CardHeader>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <CardTitle className="flex items-center gap-2">
+                        <ShieldCheck className="h-5 w-5" />
+                        Global Audit Trail
+                      </CardTitle>
+                      <CardDescription>Platform-wide activity log visible to Superadmins only</CardDescription>
+                    </div>
+                    <Select value={auditFilter} onValueChange={setAuditFilter}>
+                      <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Filter by type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {auditTypes.map((t) => (
+                          <SelectItem key={t} value={t}>
+                            {t === "all" ? "All Events" : t.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-1">
+                    {filteredAudit.length === 0 ? (
+                      <p className="text-sm text-muted-foreground text-center py-8">No activity found</p>
+                    ) : (
+                      filteredAudit.map((entry) => {
+                        const Icon = ACTIVITY_ICONS[entry.type] || Activity
+                        const colorClass = ACTIVITY_COLORS[entry.type] || "text-muted-foreground bg-muted"
+                        return (
+                          <div key={entry.id} className="flex items-start gap-3 p-3 rounded-lg hover:bg-muted/50 transition-colors">
+                            <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${colorClass}`}>
+                              <Icon className="h-4 w-4" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="text-sm font-medium">{entry.description}</p>
+                              <div className="flex items-center gap-3 mt-0.5">
+                                <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                                  {entry.type.replace(/_/g, " ")}
+                                </Badge>
+                                <span className="text-xs text-muted-foreground">
+                                  {new Date(entry.createdAt).toLocaleString()}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )
+                      })
+                    )}
+                  </div>
+                  {(activityLog || []).length > 50 && (
+                    <p className="text-xs text-muted-foreground text-center mt-4">
+                      Showing latest 50 of {activityLog.length} events
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </TabsContent>

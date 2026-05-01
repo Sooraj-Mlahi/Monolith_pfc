@@ -32,7 +32,7 @@ export function ContractPreviewModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-6">
       <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl bg-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 sm:px-6 py-4">
           <div>
             <h2 className="text-xl font-semibold text-slate-900">{contract.title}</h2>
             <p className="mt-1 text-sm text-slate-600">
@@ -49,8 +49,8 @@ export function ContractPreviewModal({
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto bg-slate-50 p-6">
-          <div className="mx-auto max-w-2xl bg-white rounded-lg shadow-sm p-8 border border-slate-200">
+        <div className="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6">
+          <div className="mx-auto max-w-2xl bg-white rounded-lg shadow-sm p-4 sm:p-8 border border-slate-200">
             {/* Mock Contract Content */}
             <div className="space-y-6 text-slate-700">
               <div>
@@ -114,7 +114,7 @@ export function ContractPreviewModal({
         </div>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 bg-slate-50 px-6 py-4 flex items-center justify-end gap-3">
+        <div className="border-t border-slate-200 bg-slate-50 px-4 sm:px-6 py-4 flex items-center justify-end gap-3">
           <button
             onClick={onClose}
             className="px-4 py-2 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors"

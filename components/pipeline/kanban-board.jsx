@@ -174,7 +174,7 @@ export function KanbanBoard() {
         onDragEnd={handleDragEnd}
         onDragCancel={handleDragCancel}
       >
-        <div className="flex gap-4 overflow-x-auto pb-4 min-h-[calc(100vh-12rem)]">
+        <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 min-h-[calc(100vh-12rem)] hide-scrollbar">
           {activeStages.map((stage) => {
             const stageLeads = getLeadsByStage(stage.id);
             return (

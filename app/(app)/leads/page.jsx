@@ -228,7 +228,7 @@ export default function LeadsPage() {
       <Header
         title="Leads"
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => { resetCsv(); setCsvOpen(true) }}>
               <Upload className="h-4 w-4 mr-2" />
               Import CSV
@@ -245,7 +245,7 @@ export default function LeadsPage() {
 
       {/* CSV Import Modal */}
       <Dialog open={csvOpen} onOpenChange={(o) => { setCsvOpen(o); if (!o) resetCsv() }}>
-        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto w-[95vw] sm:w-full">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <FileText className="h-5 w-5" />
@@ -474,7 +474,7 @@ export default function LeadsPage() {
         </div>
 
         {/* Leads Table */}
-        <div className="border rounded-lg">
+        <div className="border rounded-lg overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>

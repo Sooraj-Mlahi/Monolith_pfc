@@ -30,7 +30,7 @@ export function KanbanColumn({ stage, leads }) {
     <div
       ref={setNodeRef}
       className={cn(
-        "flex flex-col w-72 min-w-72 bg-muted/30 rounded-lg",
+        "flex flex-col w-[85vw] sm:w-72 min-w-[85vw] sm:min-w-72 shrink-0 snap-center bg-muted/30 rounded-lg",
         isOver && "ring-2 ring-primary ring-offset-2"
       )}
     >

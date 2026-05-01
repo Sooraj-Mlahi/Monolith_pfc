@@ -363,10 +363,11 @@ export default function SchedulingPage() {
                         key={index}
                         onClick={() => setSelectedDate(day.date)}
                         className={`
-                          min-h-[80px] p-1 text-left border rounded-lg transition-colors
+                          min-h-[80px] p-1 text-left border rounded-lg transition-all duration-200
                           ${day.isCurrentMonth ? "" : "opacity-40"}
-                          ${isToday(day.date) ? "border-primary" : "border-border"}
-                          ${isSelected ? "bg-primary/10" : "hover:bg-muted"}
+                          ${isToday(day.date) ? "border-primary bg-primary/5" : "border-border"}
+                          ${isSelected ? "bg-primary/10 ring-1 ring-primary/20" : "hover:bg-accent hover:shadow-sm"}
+                          cursor-pointer
                         `}
                       >
                         <div

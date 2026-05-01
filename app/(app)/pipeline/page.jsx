@@ -188,7 +188,7 @@ export default function PipelinePage() {
         }
       />
 
-      <main className="flex-1 p-4 lg:p-6">
+      <main className="flex-1 p-2 sm:p-4 lg:p-6 pb-24 sm:pb-4 lg:pb-6">
         {/* Pipeline Stats */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">

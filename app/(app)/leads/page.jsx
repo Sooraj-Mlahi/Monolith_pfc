@@ -228,15 +228,23 @@ export default function LeadsPage() {
       <Header
         title="Leads"
         actions={
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <Button variant="outline" size="sm" onClick={() => { resetCsv(); setCsvOpen(true) }}>
+          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+            <Button variant="outline" size="sm" className="hidden sm:flex" onClick={() => { resetCsv(); setCsvOpen(true) }}>
               <Upload className="h-4 w-4 mr-2" />
               Import CSV
             </Button>
-            <Button size="sm" asChild>
+            <Button variant="outline" size="icon" className="sm:hidden h-8 w-8" onClick={() => { resetCsv(); setCsvOpen(true) }}>
+              <Upload className="h-4 w-4" />
+            </Button>
+            <Button size="sm" asChild className="hidden sm:flex">
               <Link href="/pipeline">
                 <Plus className="h-4 w-4 mr-2" />
                 Add Lead
+              </Link>
+            </Button>
+            <Button size="icon" asChild className="sm:hidden h-8 w-8">
+              <Link href="/pipeline">
+                <Plus className="h-4 w-4" />
               </Link>
             </Button>
           </div>
@@ -411,7 +419,7 @@ export default function LeadsPage() {
         </DialogContent>
       </Dialog>
 
-      <main className="flex-1 p-4 lg:p-6 space-y-4">
+      <main className="flex-1 p-2 sm:p-4 lg:p-6 space-y-4 pb-24 sm:pb-4 lg:pb-6">
         {/* Filters Bar */}
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1 max-w-sm">
@@ -424,9 +432,9 @@ export default function LeadsPage() {
             />
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <Select value={stageFilter} onValueChange={setStageFilter}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="All Stages" />
               </SelectTrigger>
               <SelectContent>
@@ -438,7 +446,7 @@ export default function LeadsPage() {
             </Select>
 
             <Select value={sourceFilter} onValueChange={setSourceFilter}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="All Sources" />
               </SelectTrigger>
               <SelectContent>

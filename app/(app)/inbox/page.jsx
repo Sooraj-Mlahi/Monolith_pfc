@@ -150,7 +150,7 @@ export default function InboxPage() {
     <div className="flex flex-col min-h-screen">
       <Header title="Inbox" />
 
-      <main className="flex-1 flex overflow-hidden">
+      <main className="flex-1 flex overflow-hidden pb-16 lg:pb-0">
         {/* Thread List */}
         <div className={`w-full lg:w-96 border-r border-border flex flex-col ${selectedThread ? "hidden lg:flex" : "flex"}`}>
           <div className="p-4 border-b border-border space-y-4">

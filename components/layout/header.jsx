@@ -19,7 +19,7 @@ export function Header({ title, actions }) {
   const { currentUser } = useAuth()
 
   return (
-    <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b border-border bg-background px-4 lg:px-6">
+    <header className="sticky top-0 z-40 flex min-h-14 py-2 items-center gap-2 sm:gap-4 border-b border-border bg-background px-2 sm:px-4 lg:px-6">
       <SidebarTrigger className="-ml-2" />
       
       <div className="flex-1 flex items-center gap-4">

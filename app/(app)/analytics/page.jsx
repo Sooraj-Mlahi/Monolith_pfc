@@ -207,7 +207,7 @@ export default function AnalyticsPage() {
         }
       />
 
-      <main className="flex-1 p-4 lg:p-6 space-y-6">
+      <main className="flex-1 p-2 sm:p-4 lg:p-6 space-y-4 sm:space-y-6 pb-24 sm:pb-6">
         {/* Stats Overview */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <StatCard
@@ -273,7 +273,7 @@ export default function AnalyticsPage() {
                 <CardContent>
                   <div className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <AreaChart data={leadsOverTime}>
+                      <AreaChart data={leadsOverTime} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                         <XAxis dataKey="month" tick={{ fontSize: 12 }} />
                         <YAxis tick={{ fontSize: 12 }} />
@@ -373,7 +373,7 @@ export default function AnalyticsPage() {
               <CardContent>
                 <div className="h-[300px]">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={pipelineValue} layout="vertical">
+                    <BarChart data={pipelineValue} layout="vertical" margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                       <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                       <XAxis
                         type="number"
@@ -438,7 +438,7 @@ export default function AnalyticsPage() {
                 <CardContent>
                   <div className="h-[300px]">
                     <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={conversionData}>
+                      <BarChart data={conversionData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
                         <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                         <XAxis dataKey="stage" tick={{ fontSize: 10 }} angle={-45} textAnchor="end" height={80} />
                         <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `${v}%`} />

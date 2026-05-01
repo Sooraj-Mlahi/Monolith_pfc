@@ -32,6 +32,7 @@ export function DataProvider({ children }) {
   const [meetings, setMeetings] = useState(initialMeetings)
   const [batchSources, setBatchSources] = useState(initialBatchSources)
   const [activityLog, setActivityLog] = useState(initialActivityLog)
+  const [contracts, setContracts] = useState(initialContracts)
   const [loading, setLoading] = useState(true)
 
   // Fetch leads from API

@@ -5,16 +5,8 @@ import { usePathname } from "next/navigation"
 import { LayoutDashboard, Kanban, Users, Inbox, Menu } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Badge } from "@/components/ui/badge"
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { Button } from "@/components/ui/button"
-import { AppSidebar } from "./app-sidebar"
-import { SidebarProvider } from "@/components/ui/sidebar"
+import { useSidebar } from "@/components/ui/sidebar"
 
 const mobileNavItems = [
   {
@@ -42,6 +34,7 @@ const mobileNavItems = [
 
 export function MobileNav() {
   const pathname = usePathname()
+  const { toggleSidebar } = useSidebar()
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background md:hidden">
@@ -74,19 +67,10 @@ export function MobileNav() {
             </Link>
           )
         })}
-        <Sheet>
-          <SheetTrigger asChild>
-            <button className="flex flex-col items-center justify-center gap-1 py-3 px-4 min-h-[56px] min-w-[64px] text-muted-foreground hover:text-foreground transition-colors">
-              <Menu className="h-5 w-5" />
-              <span className="text-[10px] font-medium">More</span>
-            </button>
-          </SheetTrigger>
-          <SheetContent side="left" className="p-0 w-[280px]">
-            <SidebarProvider defaultOpen={true}>
-              <AppSidebar />
-            </SidebarProvider>
-          </SheetContent>
-        </Sheet>
+        <button onClick={toggleSidebar} className="flex flex-col items-center justify-center gap-1 py-3 px-4 min-h-[56px] min-w-[64px] text-muted-foreground hover:text-foreground transition-colors">
+          <Menu className="h-5 w-5" />
+          <span className="text-[10px] font-medium">More</span>
+        </button>
       </nav>
     </div>
   )

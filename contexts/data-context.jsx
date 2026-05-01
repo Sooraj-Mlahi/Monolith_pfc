@@ -15,6 +15,7 @@ import {
   batchDataSources as initialBatchSources,
   analyticsData,
   activityLog as initialActivityLog,
+  contracts as initialContracts,
 } from "@/lib/mock-data"
 
 const DataContext = createContext(undefined)
@@ -55,11 +56,14 @@ export function DataProvider({ children }) {
 
   // Lead operations
   const addLead = useCallback((lead) => {
+    const createdAt = new Date().toISOString()
     const newLead = {
       ...lead,
       id: `lead-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      createdAt,
+      updatedAt: createdAt,
+      lastActivity: createdAt,
+      salePrice: lead.salePrice ?? null,
     }
     setLeads((prev) => [...prev, newLead])
     addActivity({
@@ -231,6 +235,68 @@ export function DataProvider({ children }) {
     setActivityLog((prev) => [newActivity, ...prev])
   }, [])
 
+  // Contract operations
+  const updateContract = useCallback((contractId, updates) => {
+    setContracts((prev) =>
+      prev.map((contract) =>
+        contract.id === contractId ? { ...contract, ...updates } : contract
+      )
+    )
+  }, [])
+
+  const getContractById = useCallback(
+    (contractId) => {
+      return contracts.find((contract) => contract.id === contractId)
+    },
+    [contracts]
+  )
+
+  const getContractsByLead = useCallback(
+    (leadId) => {
+      return contracts.filter((contract) => contract.leadId === leadId)
+    },
+    [contracts]
+  )
+
+  const getContractStatusUpdate = useCallback((contractId) => {
+    // Simulate API call to get updated status
+    const contract = contracts.find((c) => c.id === contractId)
+    if (!contract) return null
+
+    // Randomly progress to next stage for demo
+    const statusProgression = { sent: "opened", opened: "signed", signed: "signed" }
+    const nextStatus = statusProgression[contract.status]
+    
+    const updates = { status: nextStatus }
+    if (nextStatus === "opened" && !contract.openedAt) {
+      updates.openedAt = new Date().toISOString()
+    }
+    if (nextStatus === "signed" && !contract.signedAt) {
+      updates.signedAt = new Date().toISOString()
+    }
+
+    return updates
+  }, [contracts])
+
+  const sendContractForSignature = useCallback((contractId, clientEmail) => {
+    setContracts((prev) =>
+      prev.map((contract) =>
+        contract.id === contractId
+          ? {
+              ...contract,
+              status: "sent",
+              sentAt: new Date().toISOString(),
+            }
+          : contract
+      )
+    )
+    addActivity({
+      type: "contract_sent",
+      description: `Contract "${contracts.find((c) => c.id === contractId)?.title}" sent to ${clientEmail}`,
+      metadata: { contractId, email: clientEmail },
+    })
+  }, [contracts, addActivity])
+
   // Computed values
   const getLeadsByStage = useCallback(
     (stageId) => {
@@ -289,6 +355,7 @@ export function DataProvider({ children }) {
         meetings,
         batchSources,
         activityLog,
+        contracts,
         pipelineStages,
         analyticsData,
         loading,
@@ -326,6 +393,12 @@ export function DataProvider({ children }) {
         updateSequence,
         // Activity
         addActivity,
+        // Contract operations
+        updateContract,
+        getContractById,
+        getContractsByLead,
+        getContractStatusUpdate,
+        sendContractForSignature,
       }}
     >
       {children}

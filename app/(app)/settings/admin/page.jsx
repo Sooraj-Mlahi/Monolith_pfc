@@ -1,22 +1,23 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useAuth } from "@/contexts/auth-context"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { 
-  Users, 
-  Shield, 
-  Database, 
-  Zap, 
+import { useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
+import { Header } from "@/components/layout/header"; // ✅ import the header with SidebarTrigger
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Users,
+  Shield,
+  Database,
+  Zap,
   Palette,
   Building2,
   CreditCard,
@@ -28,16 +29,16 @@ import {
   Phone,
   MoreHorizontal,
   CheckCircle,
-  XCircle
-} from "lucide-react"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+  XCircle,
+} from "lucide-react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export default function AdminSettingsPage() {
-  const { user, hasPermission } = useAuth()
-  const [activeTab, setActiveTab] = useState("team")
-  const [inviteDialogOpen, setInviteDialogOpen] = useState(false)
-  const [inviteEmail, setInviteEmail] = useState("")
-  const [inviteRole, setInviteRole] = useState("team_member")
+  const { user, hasPermission } = useAuth();
+  const [activeTab, setActiveTab] = useState("team");
+  const [inviteDialogOpen, setInviteDialogOpen] = useState(false);
+  const [inviteEmail, setInviteEmail] = useState("");
+  const [inviteRole, setInviteRole] = useState("team_member");
 
   // Only admin can access this page
   if (!hasPermission("manage_users")) {
@@ -47,7 +48,7 @@ export default function AdminSettingsPage() {
         <h2 className="text-xl font-semibold">Access Denied</h2>
         <p className="text-muted-foreground">You don&apos;t have permission to access admin settings.</p>
       </div>
-    )
+    );
   }
 
   const teamMembers = [
@@ -56,32 +57,29 @@ export default function AdminSettingsPage() {
     { id: 3, name: "Emily Rodriguez", email: "emily@pfccommand.com", role: "agent", avatar: null, status: "active", lastActive: "1 hour ago" },
     { id: 4, name: "David Kim", email: "david@pfccommand.com", role: "team_member", avatar: null, status: "invited", lastActive: "Never" },
     { id: 5, name: "Lisa Thompson", email: "lisa@pfccommand.com", role: "team_member", avatar: null, status: "active", lastActive: "3 hours ago" },
-  ]
+  ];
 
   const integrations = [
     { id: "email", name: "Email Integration", description: "Connect your email for automated outreach", connected: true, icon: Mail },
     { id: "calendar", name: "Calendar Sync", description: "Sync with Google Calendar or Outlook", connected: true, icon: Database },
     { id: "phone", name: "Phone System", description: "VoIP integration for call tracking", connected: false, icon: Phone },
     { id: "crm", name: "CRM Import", description: "Import data from other CRMs", connected: false, icon: Database },
-  ]
+  ];
 
   const handleInvite = () => {
-    console.log("Inviting:", inviteEmail, "as", inviteRole)
-    setInviteDialogOpen(false)
-    setInviteEmail("")
-    setInviteRole("team_member")
-  }
+    console.log("Inviting:", inviteEmail, "as", inviteRole);
+    setInviteDialogOpen(false);
+    setInviteEmail("");
+    setInviteRole("team_member");
+  };
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-6 md:px-6 md:py-8 lg:py-10">
-        <div className="flex flex-col gap-6">
-          {/* Header Section */}
-          <div className="flex flex-col gap-1 border-b pb-4">
-            <h1 className="text-3xl font-bold tracking-tight">Admin Settings</h1>
-            <p className="text-muted-foreground">Manage your organization, team, and integrations</p>
-          </div>
+    <div className="flex flex-col min-h-screen">
+      {/* ✅ Header with sidebar toggle icon (hamburger) */}
+      <Header title="Admin Settings" />
 
+      <main className="flex-1 p-4 lg:p-6">
+        <div className="max-w-7xl mx-auto space-y-6">
           {/* Key Metrics Row */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
@@ -126,7 +124,7 @@ export default function AdminSettingsPage() {
             </Card>
           </div>
 
-          {/* Tabs Section */}
+          {/* Tabs Section (unchanged from original) */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="grid w-full grid-cols-2 lg:grid-cols-5 h-auto gap-1 p-1 bg-muted/50">
               <TabsTrigger value="team" className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
@@ -667,5 +665,5 @@ export default function AdminSettingsPage() {
         </div>
       </main>
     </div>
-  )
+  );
 }

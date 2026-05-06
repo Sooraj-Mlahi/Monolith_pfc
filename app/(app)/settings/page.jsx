@@ -1,23 +1,24 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { useAuth } from "@/contexts/auth-context"
-import { useTheme } from "next-themes"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import { 
-  User, 
-  Bell, 
-  Palette, 
-  Shield, 
+import { useState } from "react";
+import { useAuth } from "@/contexts/auth-context";
+import { useTheme } from "next-themes";
+import { Header } from "@/components/layout/header"; // ✅ import Header with SidebarTrigger
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import {
+  User,
+  Bell,
+  Palette,
+  Shield,
   Smartphone,
   Monitor,
   Moon,
@@ -31,14 +32,12 @@ import {
   Key,
   LogOut,
   Trash2,
-  CheckCircle,
-  AlertCircle
-} from "lucide-react"
+} from "lucide-react";
 
 export default function UserSettingsPage() {
-  const { user } = useAuth()
-  const { theme, setTheme } = useTheme()
-  const [activeTab, setActiveTab] = useState("profile")
+  const { user } = useAuth();
+  const { theme, setTheme } = useTheme();
+  const [activeTab, setActiveTab] = useState("profile");
 
   // Notification preferences
   const [notifications, setNotifications] = useState({
@@ -58,29 +57,26 @@ export default function UserSettingsPage() {
       showBadges: true,
       soundEnabled: true,
       vibration: true,
-    }
-  })
+    },
+  });
 
   const handleNotificationChange = (category, key) => {
-    setNotifications(prev => ({
+    setNotifications((prev) => ({
       ...prev,
       [category]: {
         ...prev[category],
-        [key]: !prev[category][key]
-      }
-    }))
-  }
+        [key]: !prev[category][key],
+      },
+    }));
+  };
 
   return (
-    <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-6 md:px-6 md:py-8 lg:py-10">
-        <div className="flex flex-col gap-6">
-          {/* Header Section */}
-          <div className="flex flex-col gap-1 border-b pb-4">
-            <h2 className="text-3xl font-bold tracking-tight">Settings</h2>
-            <p className="text-muted-foreground">Manage your account preferences</p>
-          </div>
+    <div className="flex flex-col min-h-screen">
+      {/* ✅ Header with sidebar toggle icon */}
+      <Header title="Settings" />
 
+      <main className="flex-1 p-4 lg:p-6">
+        <div className="max-w-7xl mx-auto space-y-6">
           {/* Key Metrics Row - Account Overview */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card>
@@ -90,7 +86,9 @@ export default function UserSettingsPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">Active</div>
-                <p className="text-xs text-muted-foreground">Role: {user?.role?.replace("_", " ") || "User"}</p>
+                <p className="text-xs text-muted-foreground">
+                  Role: {user?.role?.replace("_", " ") || "User"}
+                </p>
               </CardContent>
             </Card>
             <Card>
@@ -100,9 +98,9 @@ export default function UserSettingsPage() {
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-bold">
-                  {Object.values(notifications.email).filter(Boolean).length + 
-                   Object.values(notifications.push).filter(Boolean).length +
-                   Object.values(notifications.inApp).filter(Boolean).length}
+                  {Object.values(notifications.email).filter(Boolean).length +
+                    Object.values(notifications.push).filter(Boolean).length +
+                    Object.values(notifications.inApp).filter(Boolean).length}
                 </div>
                 <p className="text-xs text-muted-foreground">Enabled notifications</p>
               </CardContent>
@@ -132,19 +130,31 @@ export default function UserSettingsPage() {
           {/* Tabs Section */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
             <TabsList className="grid w-full grid-cols-2 lg:grid-cols-4 h-auto gap-1 p-1 bg-muted/50">
-              <TabsTrigger value="profile" className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="profile"
+                className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 <User className="h-4 w-4" />
                 <span className="hidden sm:inline">Profile</span>
               </TabsTrigger>
-              <TabsTrigger value="notifications" className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="notifications"
+                className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 <Bell className="h-4 w-4" />
                 <span className="hidden sm:inline">Notifications</span>
               </TabsTrigger>
-              <TabsTrigger value="appearance" className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="appearance"
+                className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 <Palette className="h-4 w-4" />
                 <span className="hidden sm:inline">Appearance</span>
               </TabsTrigger>
-              <TabsTrigger value="security" className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              <TabsTrigger
+                value="security"
+                className="gap-2 py-2.5 data-[state=active]:bg-background data-[state=active]:shadow-sm"
+              >
                 <Shield className="h-4 w-4" />
                 <span className="hidden sm:inline">Security</span>
               </TabsTrigger>
@@ -163,7 +173,7 @@ export default function UserSettingsPage() {
                     <Avatar className="h-20 w-20 ring-2 ring-primary/20">
                       <AvatarImage src={user?.avatar || undefined} />
                       <AvatarFallback className="text-lg bg-primary/10 text-primary">
-                        {user?.name?.split(" ").map(n => n[0]).join("") || "U"}
+                        {user?.name?.split(" ").map((n) => n[0]).join("") || "U"}
                       </AvatarFallback>
                     </Avatar>
                     <div className="space-y-2">
@@ -179,19 +189,37 @@ export default function UserSettingsPage() {
                   <div className="grid gap-4 md:grid-cols-2">
                     <div className="space-y-2">
                       <Label htmlFor="firstName">First Name</Label>
-                      <Input id="firstName" defaultValue={user?.name?.split(" ")[0] || ""} className="bg-background" />
+                      <Input
+                        id="firstName"
+                        defaultValue={user?.name?.split(" ")[0] || ""}
+                        className="bg-background"
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="lastName">Last Name</Label>
-                      <Input id="lastName" defaultValue={user?.name?.split(" ")[1] || ""} className="bg-background" />
+                      <Input
+                        id="lastName"
+                        defaultValue={user?.name?.split(" ")[1] || ""}
+                        className="bg-background"
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="email">Email</Label>
-                      <Input id="email" type="email" defaultValue={user?.email || ""} className="bg-background" />
+                      <Input
+                        id="email"
+                        type="email"
+                        defaultValue={user?.email || ""}
+                        className="bg-background"
+                      />
                     </div>
                     <div className="space-y-2">
                       <Label htmlFor="phone">Phone</Label>
-                      <Input id="phone" type="tel" placeholder="+1 (555) 000-0000" className="bg-background" />
+                      <Input
+                        id="phone"
+                        type="tel"
+                        placeholder="+1 (555) 000-0000"
+                        className="bg-background"
+                      />
                     </div>
                   </div>
 
@@ -202,8 +230,8 @@ export default function UserSettingsPage() {
 
                   <div className="space-y-2">
                     <Label htmlFor="bio">Bio</Label>
-                    <textarea 
-                      id="bio" 
+                    <textarea
+                      id="bio"
                       className="flex min-h-[100px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                       placeholder="Tell us a bit about yourself..."
                     />
@@ -225,9 +253,13 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Role</p>
-                      <p className="text-sm text-muted-foreground">Your assigned role in the organization</p>
+                      <p className="text-sm text-muted-foreground">
+                        Your assigned role in the organization
+                      </p>
                     </div>
-                    <Badge className="capitalize w-fit">{user?.role?.replace("_", " ") || "User"}</Badge>
+                    <Badge className="capitalize w-fit">
+                      {user?.role?.replace("_", " ") || "User"}
+                    </Badge>
                   </div>
                   <Separator />
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg hover:bg-muted/20">
@@ -264,9 +296,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">New Lead Assigned</p>
-                      <p className="text-sm text-muted-foreground">Get notified when a lead is assigned to you</p>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when a lead is assigned to you
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.email.newLead}
                       onCheckedChange={() => handleNotificationChange("email", "newLead")}
                     />
@@ -274,9 +308,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Task Reminders</p>
-                      <p className="text-sm text-muted-foreground">Receive reminders for upcoming tasks</p>
+                      <p className="text-sm text-muted-foreground">
+                        Receive reminders for upcoming tasks
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.email.taskReminder}
                       onCheckedChange={() => handleNotificationChange("email", "taskReminder")}
                     />
@@ -284,9 +320,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Message Replies</p>
-                      <p className="text-sm text-muted-foreground">Get notified when leads reply to messages</p>
+                      <p className="text-sm text-muted-foreground">
+                        Get notified when leads reply to messages
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.email.messageReply}
                       onCheckedChange={() => handleNotificationChange("email", "messageReply")}
                     />
@@ -294,9 +332,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Weekly Digest</p>
-                      <p className="text-sm text-muted-foreground">Summary of your weekly activity</p>
+                      <p className="text-sm text-muted-foreground">
+                        Summary of your weekly activity
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.email.weeklyDigest}
                       onCheckedChange={() => handleNotificationChange("email", "weeklyDigest")}
                     />
@@ -317,9 +357,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">New Lead Assigned</p>
-                      <p className="text-sm text-muted-foreground">Instant notification for new leads</p>
+                      <p className="text-sm text-muted-foreground">
+                        Instant notification for new leads
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.push.newLead}
                       onCheckedChange={() => handleNotificationChange("push", "newLead")}
                     />
@@ -327,9 +369,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Task Reminders</p>
-                      <p className="text-sm text-muted-foreground">Get reminded before tasks are due</p>
+                      <p className="text-sm text-muted-foreground">
+                        Get reminded before tasks are due
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.push.taskReminder}
                       onCheckedChange={() => handleNotificationChange("push", "taskReminder")}
                     />
@@ -337,9 +381,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Message Replies</p>
-                      <p className="text-sm text-muted-foreground">Real-time message notifications</p>
+                      <p className="text-sm text-muted-foreground">
+                        Real-time message notifications
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.push.messageReply}
                       onCheckedChange={() => handleNotificationChange("push", "messageReply")}
                     />
@@ -347,9 +393,11 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Appointment Reminders</p>
-                      <p className="text-sm text-muted-foreground">Notify before scheduled meetings</p>
+                      <p className="text-sm text-muted-foreground">
+                        Notify before scheduled meetings
+                      </p>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.push.appointmentReminder}
                       onCheckedChange={() => handleNotificationChange("push", "appointmentReminder")}
                     />
@@ -364,7 +412,9 @@ export default function UserSettingsPage() {
                     <MessageSquare className="h-5 w-5" />
                     In-App Notifications
                   </CardTitle>
-                  <CardDescription>Control how notifications appear in the app</CardDescription>
+                  <CardDescription>
+                    Control how notifications appear in the app
+                  </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
@@ -372,10 +422,12 @@ export default function UserSettingsPage() {
                       <Bell className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <p className="font-medium">Show Badges</p>
-                        <p className="text-sm text-muted-foreground">Display unread counts on icons</p>
+                        <p className="text-sm text-muted-foreground">
+                          Display unread counts on icons
+                        </p>
                       </div>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.inApp.showBadges}
                       onCheckedChange={() => handleNotificationChange("inApp", "showBadges")}
                     />
@@ -385,10 +437,12 @@ export default function UserSettingsPage() {
                       <Volume2 className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <p className="font-medium">Sound Effects</p>
-                        <p className="text-sm text-muted-foreground">Play sounds for notifications</p>
+                        <p className="text-sm text-muted-foreground">
+                          Play sounds for notifications
+                        </p>
                       </div>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.inApp.soundEnabled}
                       onCheckedChange={() => handleNotificationChange("inApp", "soundEnabled")}
                     />
@@ -398,10 +452,12 @@ export default function UserSettingsPage() {
                       <Vibrate className="h-4 w-4 text-muted-foreground" />
                       <div>
                         <p className="font-medium">Vibration</p>
-                        <p className="text-sm text-muted-foreground">Haptic feedback on mobile</p>
+                        <p className="text-sm text-muted-foreground">
+                          Haptic feedback on mobile
+                        </p>
                       </div>
                     </div>
-                    <Switch 
+                    <Switch
                       checked={notifications.inApp.vibration}
                       onCheckedChange={() => handleNotificationChange("inApp", "vibration")}
                     />
@@ -422,7 +478,9 @@ export default function UserSettingsPage() {
                     <button
                       onClick={() => setTheme("light")}
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
-                        theme === "light" ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-muted hover:border-muted-foreground/50"
+                        theme === "light"
+                          ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                          : "border-muted hover:border-muted-foreground/50"
                       }`}
                     >
                       <div className="h-12 w-12 rounded-full bg-white border flex items-center justify-center shadow-sm">
@@ -433,7 +491,9 @@ export default function UserSettingsPage() {
                     <button
                       onClick={() => setTheme("dark")}
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
-                        theme === "dark" ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-muted hover:border-muted-foreground/50"
+                        theme === "dark"
+                          ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                          : "border-muted hover:border-muted-foreground/50"
                       }`}
                     >
                       <div className="h-12 w-12 rounded-full bg-zinc-900 border flex items-center justify-center shadow-sm">
@@ -444,7 +504,9 @@ export default function UserSettingsPage() {
                     <button
                       onClick={() => setTheme("system")}
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-all ${
-                        theme === "system" ? "border-primary bg-primary/5 ring-2 ring-primary/20" : "border-muted hover:border-muted-foreground/50"
+                        theme === "system"
+                          ? "border-primary bg-primary/5 ring-2 ring-primary/20"
+                          : "border-muted hover:border-muted-foreground/50"
                       }`}
                     >
                       <div className="h-12 w-12 rounded-full bg-gradient-to-br from-white to-zinc-900 border flex items-center justify-center shadow-sm">
@@ -538,21 +600,27 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Compact Mode</p>
-                      <p className="text-sm text-muted-foreground">Reduce spacing for more content</p>
+                      <p className="text-sm text-muted-foreground">
+                        Reduce spacing for more content
+                      </p>
                     </div>
                     <Switch />
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Show Avatars</p>
-                      <p className="text-sm text-muted-foreground">Display profile pictures in lists</p>
+                      <p className="text-sm text-muted-foreground">
+                        Display profile pictures in lists
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Animations</p>
-                      <p className="text-sm text-muted-foreground">Enable interface animations</p>
+                      <p className="text-sm text-muted-foreground">
+                        Enable interface animations
+                      </p>
                     </div>
                     <Switch defaultChecked />
                   </div>
@@ -613,7 +681,9 @@ export default function UserSettingsPage() {
                     <p className="text-sm text-muted-foreground">
                       Download recovery codes in case you lose access to your authenticator app.
                     </p>
-                    <Button variant="outline" size="sm">Download Recovery Codes</Button>
+                    <Button variant="outline" size="sm">
+                      Download Recovery Codes
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -626,11 +696,32 @@ export default function UserSettingsPage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   {[
-                    { device: "MacBook Pro", browser: "Chrome", location: "San Francisco, CA", current: true, lastActive: "Now" },
-                    { device: "iPhone 15", browser: "Safari", location: "San Francisco, CA", current: false, lastActive: "2 hours ago" },
-                    { device: "Windows PC", browser: "Edge", location: "New York, NY", current: false, lastActive: "3 days ago" },
+                    {
+                      device: "MacBook Pro",
+                      browser: "Chrome",
+                      location: "San Francisco, CA",
+                      current: true,
+                      lastActive: "Now",
+                    },
+                    {
+                      device: "iPhone 15",
+                      browser: "Safari",
+                      location: "San Francisco, CA",
+                      current: false,
+                      lastActive: "2 hours ago",
+                    },
+                    {
+                      device: "Windows PC",
+                      browser: "Edge",
+                      location: "New York, NY",
+                      current: false,
+                      lastActive: "3 days ago",
+                    },
                   ].map((session, i) => (
-                    <div key={i} className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border gap-4">
+                    <div
+                      key={i}
+                      className="flex flex-col sm:flex-row sm:items-center justify-between p-4 rounded-xl border gap-4"
+                    >
                       <div className="flex items-center gap-4">
                         {session.device.includes("iPhone") ? (
                           <Smartphone className="h-5 w-5 text-muted-foreground" />
@@ -650,14 +741,20 @@ export default function UserSettingsPage() {
                       <div className="flex items-center justify-between sm:justify-end gap-4">
                         <span className="text-sm text-muted-foreground">{session.lastActive}</span>
                         {!session.current && (
-                          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:text-destructive"
+                          >
                             Revoke
                           </Button>
                         )}
                       </div>
                     </div>
                   ))}
-                  <Button variant="outline" className="w-full">Sign Out All Other Sessions</Button>
+                  <Button variant="outline" className="w-full">
+                    Sign Out All Other Sessions
+                  </Button>
                 </CardContent>
               </Card>
 
@@ -671,7 +768,9 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Sign Out</p>
-                      <p className="text-sm text-muted-foreground">Sign out of your account on this device</p>
+                      <p className="text-sm text-muted-foreground">
+                        Sign out of your account on this device
+                      </p>
                     </div>
                     <Button variant="outline" className="gap-2">
                       <LogOut className="h-4 w-4" />
@@ -682,7 +781,9 @@ export default function UserSettingsPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-lg hover:bg-muted/20">
                     <div>
                       <p className="font-medium">Delete Account</p>
-                      <p className="text-sm text-muted-foreground">Permanently delete your account and data</p>
+                      <p className="text-sm text-muted-foreground">
+                        Permanently delete your account and data
+                      </p>
                     </div>
                     <Button variant="destructive" className="gap-2">
                       <Trash2 className="h-4 w-4" />
@@ -696,5 +797,5 @@ export default function UserSettingsPage() {
         </div>
       </main>
     </div>
-  )
+  );
 }
